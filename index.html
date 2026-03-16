@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi Princesa</title>
+
+<style>
+
+body{
+margin:0;
+padding:0;
+font-family:Arial;
+background:linear-gradient(#ff9ec4,#ffd6e7);
+text-align:center;
+color:white;
+overflow:hidden;
+}
+
+.container{
+position:relative;
+top:15vh;
+padding:20px;
+}
+
+h1{
+font-size:40px;
+}
+
+p{
+font-size:20px;
+max-width:600px;
+margin:auto;
+line-height:1.6;
+}
+
+button{
+margin-top:30px;
+padding:15px 25px;
+font-size:18px;
+border:none;
+border-radius:20px;
+background:white;
+color:#ff4f8b;
+cursor:pointer;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+color:#ff4f8b;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+to{
+transform:translateY(100vh);
+}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Mi Princesa 👑</h1>
+
+<p>
+
+Para mí eres única mi amor
+La única mujer que miro, la única que amo  
+y la única que vive en mi corazón, en mi mirada y en mis pensamientos 
+
+No tengo por qué buscar lo que contigo ya tengo mi reina 
+
+Si algo hoy te hizo sentir mal,  
+perdóname mi amor nunca
+
+Para mí no existen otras mujeres,  
+porque la única mujer para mí eres  
+<b>TÚ, MI PRINCESA</b> ❤️
+
+</p>
+
+<button onclick="mensaje()">Toca aquí mi princesa</button>
+
+</div>
+
+<script>
+
+function mensaje(){
+alert("Solo quería recordarte que te amo y que eres única para mí ❤️");
+}
+
+function crearCorazon(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+heart.style.animationDuration=(Math.random()*3+3)+"s";
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},5000);
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
